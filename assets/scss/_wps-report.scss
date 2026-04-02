@@ -1,0 +1,247 @@
+// =============================================================================
+// WPS REPORT SECTION
+// =============================================================================
+
+.wps-report {
+  position: relative;
+  background: #00066d;
+  padding: 0 clamp(16px, 4vw, 32px) clamp(42px, 6vw, 76px);
+}
+
+.wps-report__shell {
+  position: relative;
+  max-width: 1880px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(0, 8, 67, 0.2);
+}
+
+.wps-report__shell::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 40%;
+  background:url('../images/bg_report.svg') no-repeat center center;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.wps-report__media,
+.wps-report__content {
+  position: relative;
+  z-index: 1;
+}
+
+.wps-report__media {
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.wps-report__media::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 32%;
+  background: linear-gradient(180deg, rgba(3, 24, 132, 0) 0%, rgba(16, 60, 180, 0.58) 100%);
+  pointer-events: none;
+}
+
+.wps-report__image {
+  width: 100%;
+  height: 100%;
+  min-height: 720px;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.wps-report__content {
+  padding: clamp(38px, 4.5vw, 54px) clamp(30px, 4.2vw, 68px) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wps-report__intro {
+  max-width: 760px;
+  padding-bottom: clamp(36px, 4vw, 62px);
+}
+
+.wps-report__title {
+  margin: 0;
+  color: #1c1c1c;
+  font-family: $font-primary;
+  font-size: clamp(2.2rem, 3.8vw, 4rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+  max-width: 700px;
+}
+
+.wps-report__copy {
+  margin-top: 22px;
+  max-width: 760px;
+  color: #1c1c1c;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.wps-report__cta {
+  margin-top: 26px;
+  min-width: 198px;
+  padding-inline: 28px;
+}
+
+.wps-report__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+
+.wps-report__stat {
+  min-height: 228px;
+  padding: clamp(30px, 3vw, 42px) clamp(22px, 2vw, 40px) clamp(28px, 2.6vw, 40px);
+  border-left: 1px solid rgba(22, 189, 255, 0.5);
+}
+
+.wps-report__stat:first-child {
+  border-left: 1px solid rgba(22, 189, 255, 0.5);
+}
+
+.wps-report__stat-value-wrap {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 3px;
+  color: #0016c0;
+}
+
+.wps-report__stat-value,
+.wps-report__stat-unit {
+  font-family: $font-primary;
+  font-size: clamp(3rem, 4vw, 4rem);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.wps-report__stat-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  letter-spacing: -0.045em;
+}
+
+.wps-report__stat-value .stat-digit {
+  width: 0.68em;
+  height: 1em;
+}
+
+.wps-report__stat-copy {
+  margin-top: 26px;
+  max-width: 305px;
+  color: #000843;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 400;
+}
+
+@media (max-width: 1280px) {
+  .wps-report__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .wps-report__stat {
+    min-height: 0;
+    border-top: 1px solid rgba(22, 189, 255, 0.35);
+    border-left: none;
+  }
+
+  .wps-report__stat:first-child {
+    border-left: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .wps-report__content {
+    padding-inline: clamp(22px, 3vw, 40px);
+  }
+}
+
+@media (max-width: 900px) {
+  // Stack to single column below 900px
+  .wps-report__shell {
+    grid-template-columns: 1fr;
+  }
+
+  .wps-report__shell::before {
+    inset: 38% 0 0 0;
+  }
+
+  .wps-report__image {
+    min-height: 400px;
+    max-height: 500px;
+  }
+
+  .wps-report__content {
+    padding-top: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wps-report {
+    padding-inline: 16px;
+    padding-bottom: 42px;
+  }
+
+  .wps-report__shell {
+    border-radius: 20px;
+  }
+
+  .wps-report__shell::before {
+    inset: 42% 0 0 0;
+    background:
+      radial-gradient(circle at 72% 18%, rgba(238, 240, 247, 0.86) 0, rgba(238, 240, 247, 0.86) 18%, transparent 18.5%) 0 0 / 100% 100% no-repeat,
+      linear-gradient(121deg, rgba(239, 241, 248, 0.56) 12%, transparent 12.4%) 0 0 / 100% 100% no-repeat;
+  }
+
+  .wps-report__image {
+    min-height: 340px;
+  }
+
+  .wps-report__content {
+    padding: 24px 18px 0;
+  }
+
+  .wps-report__title {
+    font-size: clamp(1.8rem, 7.5vw, 2.6rem);
+    max-width: none;
+  }
+
+  .wps-report__copy {
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .wps-report__cta {
+    margin-top: 22px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .wps-report__stat {
+    padding: 22px 0 24px;
+  }
+
+  .wps-report__stat-value,
+  .wps-report__stat-unit {
+    font-size: clamp(2.5rem, 12vw, 3.3rem);
+  }
+
+  .wps-report__stat-copy {
+    margin-top: 16px;
+    max-width: none;
+    font-size: 16px;
+  }
+}

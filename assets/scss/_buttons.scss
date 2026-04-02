@@ -1,0 +1,114 @@
+// =============================================================================
+// BUTTONS
+// World Police Summit 2026
+// =============================================================================
+
+
+// -----------------------------------------------------------------------------
+// Base button
+// -----------------------------------------------------------------------------
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 32px;
+  font-family: $font-primary;
+  font-weight: $font-light;
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem); // 14px – 18px
+  line-height: 30px;
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: $radius-btn;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background $transition-base,
+    color $transition-base,
+    border-color $transition-base,
+    box-shadow $transition-base,
+    transform $transition-base;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  // Icon inside button
+  svg,
+  img {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+}
+
+
+// -----------------------------------------------------------------------------
+// Primary — Glassmorphism (from Figma: transparent + white border + blur)
+// -----------------------------------------------------------------------------
+
+.btn--primary {
+  background: linear-gradient(90deg, #2bbde0 0%, #0022ee 100%);
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  color: $color-white;
+
+  &:hover {
+    background: linear-gradient(90deg, #3fcfef 0%, #1a3aff 100%);
+    box-shadow: 0 8px 32px rgba(0, 60, 200, 0.45);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+
+// -----------------------------------------------------------------------------
+// Secondary — Solid white (from Figma: bg-white, text-[#000843])
+// -----------------------------------------------------------------------------
+
+.btn--secondary {
+  background: $color-white;
+  border-color: $color-white;
+  color: $color-navy-dark;
+  font-weight: $font-light;
+
+  &:hover {
+    background: #ebebeb;
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.25);
+  }
+}
+
+
+// -----------------------------------------------------------------------------
+// Outline — general utility
+// -----------------------------------------------------------------------------
+
+.btn--outline {
+  background: transparent;
+  border-color: $color-white;
+  color: $color-white;
+
+  &:hover {
+    background: $color-white;
+    color: $color-navy-dark;
+  }
+}
+
+
+// -----------------------------------------------------------------------------
+// Sizes
+// -----------------------------------------------------------------------------
+
+.btn--sm {
+  padding: 10px 24px;
+  font-size: 0.875rem;
+  border-radius: $radius-btn-sm;
+}
+
+.btn--lg {
+  padding: 20px 48px;
+  font-size: 1.125rem;
+}

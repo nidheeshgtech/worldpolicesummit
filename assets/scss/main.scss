@@ -1,0 +1,64 @@
+// =============================================================================
+// MAIN STYLESHEET
+// World Police Summit 2026
+// =============================================================================
+
+// 1. Fonts
+@import 'fonts';
+
+// 2. Variables & Tokens
+@import 'variables';
+
+// 3. Base Reset
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: $font-primary;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $color-white;
+  background-color: $color-navy-dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+// 4. Components
+@import 'title-animation';
+@import 'buttons';
+@import 'header';
+@import 'banner';
+@import 'wps-interactions';
+@import 'wps-supported';
+@import 'wps-speakers';
+@import 'wps-register';
+@import 'wps-testimonials';
+@import 'wps-report';
+@import 'footer';
+
+// 5. Additional components (uncomment as you build)
+// @import 'components/header';
+// @import 'components/about';
+// @import 'components/speakers';
+// @import 'components/agenda';
+// @import 'components/footer';

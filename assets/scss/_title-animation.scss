@@ -1,0 +1,16 @@
+// =============================================================================
+// TITLE ANIMATION — .title-animation
+// Scroll-scrub word reveal via GSAP + SplitType.
+// Add class="title-animation" to any heading to enable.
+// =============================================================================
+
+.title-animation {
+  // Each .word span SplitType injects needs to stay inline so text wraps
+  // naturally, and overflow must be visible so GSAP can drive opacity freely.
+  .word {
+    display: inline-block;
+    will-change: opacity;
+    // Start dimmed — GSAP overrides this on init, but keeps FOUC minimal
+    opacity: 0.2;
+  }
+}

@@ -1,0 +1,287 @@
+// =============================================================================
+// WPS INTERACTIONS SECTION
+// World Police Summit 2026
+// =============================================================================
+
+
+// -----------------------------------------------------------------------------
+// Section shell
+// -----------------------------------------------------------------------------
+
+.wps-interactions {
+  background: linear-gradient(178deg, rgba(0, 146, 251, 1) 0%, rgba(0, 10, 181, 1) 71%, rgba(0, 6, 109, 1) 100%);
+  overflow: hidden;
+  padding: 0 0;
+  background: url('../images/bg_banner_gradient.webp') no-repeat top center;
+  background-size: cover;
+}
+
+.wps-interactions__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(40px, 5vw, 80px);
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 5vw, 100px);
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 18px;
+  }
+}
+
+
+// -----------------------------------------------------------------------------
+// Left — content block
+// -----------------------------------------------------------------------------
+
+.wps-interactions__content {
+  flex: 0 0 auto;
+  width: min(640px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 52px);
+
+  @media (max-width: 1024px) {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .wps-interactions__inner {
+    gap: 28px;
+    padding: 0 14px;
+  }
+
+  .wps-feature {
+    padding: 16px 18px;
+    gap: 14px;
+  }
+
+  .wps-interactions__gallery {
+    height: 380px;
+    gap: 10px;
+  }
+
+  .wps-col,
+  .wps-col__img {
+    gap: 10px;
+  }
+}
+
+.wps-interactions__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: $color-cyan;
+  font-family: $font-primary;
+  font-size: 13px;
+  font-weight: $font-medium;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: $color-cyan;
+    border-radius: 2px;
+  }
+}
+
+.wps-interactions__heading {
+  font-family: $font-primary;
+  font-weight: $font-medium;
+  font-size: clamp(2.2rem, 3.8vw, 4rem);
+  line-height: 1.1;
+  color: $color-white;
+  text-transform: uppercase;
+  margin: 0;
+
+  @media (max-width: 768px) {
+    font-size: clamp(1.8rem, 7.5vw, 2.6rem);
+  }
+}
+
+.wps-interactions__desc {
+  font-family: $font-primary;
+  font-weight: $font-light;
+  font-size: clamp(0.9375rem, 1.5vw, 1.125rem); // 15px → 18px
+
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+
+  strong {
+    color: $color-cyan;
+    font-weight: $font-medium;
+  }
+}
+
+// Feature cards grid
+.wps-interactions__features {
+  display: grid;
+  grid-template-columns: 1fr ;
+  gap: 10px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wps-feature {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 24px;
+  border-radius: 24px;
+  background: linear-gradient(90deg,
+      rgba(0, 10, 181, 0.45) 0%,
+      rgba(0, 10, 181, 0) 100%);
+  border-left: 2px solid rgba(0, 146, 251, 0.5);
+  transition: background $transition-base, border-color $transition-base;
+
+  &:hover {
+    background: linear-gradient(90deg,
+        rgba(0, 10, 181, 0.65) 0%,
+        rgba(0, 10, 181, 0.05) 100%);
+    border-color: rgba(0, 146, 251, 0.85);
+  }
+}
+
+.wps-feature__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 28px;
+    height: 28px;
+    color: $color-cyan;
+  }
+}
+
+.wps-feature__text {
+  font-family: $font-primary;
+  font-weight: $font-medium;
+  font-size: clamp(0.8125rem, 1.2vw, 1rem); // 13px → 16px
+  line-height: 1.5;
+  color: $color-white;
+  margin: 0;
+}
+
+.wps-interactions__cta {
+  margin-top: 4px;
+}
+
+
+// -----------------------------------------------------------------------------
+// Right — auto-scrolling image columns
+// -----------------------------------------------------------------------------
+
+.wps-interactions__gallery {
+  flex: 1;
+  min-width: 0;
+  height: clamp(480px, 60vw, 940px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  overflow: hidden;
+  // Top & bottom fade mask
+  -webkit-mask-image: linear-gradient(to bottom,
+      transparent 0%,
+      #000 12%,
+      #000 88%,
+      transparent 100%);
+  mask-image: linear-gradient(to bottom,
+      transparent 0%,
+      #000 12%,
+      #000 88%,
+      transparent 100%);
+
+  @media (max-width: 1024px) {
+    width: 100%;
+    height: clamp(300px, 50vw, 500px);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+    height: 340px;
+
+    // hide third column on very small screens
+    .wps-col:nth-child(3) {
+      display: none;
+    }
+  }
+}
+
+// Each column is a scrolling track
+.wps-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  will-change: transform;
+
+  &--down {
+    animation: wps-scroll-down 28s linear infinite;
+  }
+
+  &--up {
+    animation: wps-scroll-up 32s linear infinite;
+  }
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+// Images inside columns
+.wps-col__img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+}
+
+
+// -----------------------------------------------------------------------------
+// Scroll keyframes
+// Column duplicates itself so loop is seamless (set in HTML)
+// -----------------------------------------------------------------------------
+
+@keyframes wps-scroll-down {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes wps-scroll-up {
+  0% {
+    transform: translateY(-50%);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}

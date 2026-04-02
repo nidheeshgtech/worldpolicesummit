@@ -1,0 +1,555 @@
+// =============================================================================
+// BANNER SECTION
+// World Police Summit 2026
+// Includes: video background, glass card, countdown, stats bar
+// =============================================================================
+
+
+// -----------------------------------------------------------------------------
+// Banner — outer section
+// -----------------------------------------------------------------------------
+
+.banner {
+  position: relative;
+  width: 100%;
+  min-height: calc(100svh - 40px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: $color-navy; // Fallback while video loads
+  border-radius: 24px;
+}
+
+
+// -----------------------------------------------------------------------------
+// Video Background (Vimeo)
+// -----------------------------------------------------------------------------
+
+.banner__video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: $z-video;
+  overflow: hidden;
+  background: #000843;
+
+  iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 177.78svh);
+    height: max(100%, 56.25vw);
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    border: 0;
+    pointer-events: none;
+  }
+}
+
+
+// -----------------------------------------------------------------------------
+// Gradient Overlay (mimics Figma's dual-side gradient)
+// -----------------------------------------------------------------------------
+
+.banner__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: $z-overlay;
+  background:
+    linear-gradient(
+      105deg,
+      rgba(0, 6, 109, 0.88) 0%,
+      rgba(0, 6, 109, 0.55) 50%,
+      rgba(0, 8, 67, 0.82) 100%
+    );
+}
+
+
+// -----------------------------------------------------------------------------
+// Inner — content wrapper
+// -----------------------------------------------------------------------------
+
+.banner-wrapper {
+  padding: clamp(12px, 2vw, 20px);
+  background-size: cover;
+  background-position: center;
+
+  .banner__inner {
+    position: relative;
+    z-index: $z-content;
+    flex: 1;
+    min-height: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+
+
+
+// -----------------------------------------------------------------------------
+// Glass Card (Figma: opacity-80, rounded-[24px])
+// -----------------------------------------------------------------------------
+
+.banner__card {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 5vw, 64px);
+  padding: clamp(110px, 14vw, 164px) clamp(20px, 4vw, 60px) clamp(40px, 6vw, 60px);
+  background: rgba(0, 0, 0, 0.05);
+  // border: 1px solid $color-glass-border;
+  border-radius: $radius-card;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+
+// -----------------------------------------------------------------------------
+// Banner Content
+// -----------------------------------------------------------------------------
+
+.banner__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+  width: 100%;
+  max-width: 1323px;
+  text-align: center;
+}
+
+// H1 — fluid responsive title
+.banner__title {
+  font-family: $font-primary;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 5.5vw, 4.275rem); // 28px → 76px
+  line-height: 1.2;
+  color: $color-white;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+// Date + Location row
+.banner__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(16px, 3vw, 48px);
+  align-items: center;
+  justify-content: center;
+}
+
+.banner__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: $color-white;
+  font-family: $font-primary;
+  font-weight: $font-medium;
+  font-size: clamp(0.8125rem, 1.5vw, 1.125rem); // 13px → 18px
+  letter-spacing: $tracking-wide;
+  text-transform: uppercase;
+
+  svg {
+    width: clamp(18px, 2vw, 24px);
+    height: clamp(18px, 2vw, 24px);
+    flex-shrink: 0;
+    fill: $color-white;
+  }
+}
+
+// CTA Buttons row
+.banner__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+
+// -----------------------------------------------------------------------------
+// Countdown Timer
+// -----------------------------------------------------------------------------
+
+.countdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(12px, 2vw, 24px);
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+}
+
+.countdown__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 16px);
+}
+
+.countdown__box {
+  position: relative;
+  background: rgba(28, 28, 28, 0.4);
+  border-radius: $radius-countdown;
+  width: clamp(64px, 7vw, 92px);
+  height: clamp(56px, 6vw, 86px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+
+  // Gradient border using mask technique (cross-browser reliable)
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px; // border thickness
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.35) 0%,
+      rgba(255, 255, 255, 0.06) 40%,
+      rgba(255, 255, 255, 0.02) 60%,
+      rgba(255, 255, 255, 0.15) 100%
+    );
+    // Mask out the inner area, leaving only the 1px border ring visible
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+.countdown__label {
+  font-family: $font-primary;
+  font-weight: $font-light;
+  font-size: clamp(0.625rem, 1vw, 0.875rem); // 10px → 14px
+  color: $color-white;
+  text-align: center;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+
+// -----------------------------------------------------------------------------
+// Odometer digits
+// -----------------------------------------------------------------------------
+
+.odometer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+
+  &__digit {
+    position: relative;
+    overflow: hidden;
+    height: clamp(30px, 4vw, 52px);
+    min-width: clamp(14px, 1.8vw, 22px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: $font-primary;
+    font-weight: $font-medium;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: $color-white;
+    line-height: 1;
+    transition: transform $transition-odometer;
+    will-change: transform;
+  }
+}
+
+
+// -----------------------------------------------------------------------------
+// Stats Bar (Figma: bg-[#00066d], white text, cyan +)
+// -----------------------------------------------------------------------------
+
+.stats {
+  background-color: $color-navy;
+  width: 100%;
+}
+
+.stats__container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding: clamp(24px, 4vw, 40px) clamp(16px, 4vw, 60px);
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+.stats__item {
+  flex: 1 0 calc(33.333% - 40px);
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 16px);
+  padding: clamp(12px, 2vw, 20px) clamp(16px, 2vw, 24px);
+  text-align: center;
+  position: relative;
+
+  // Divider between items (except last in row)
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  @media (min-width: 900px) {
+    flex: 1 0 0;
+    min-width: 120px;
+  }
+}
+
+.stats__number {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  font-family: $font-primary;
+  font-weight: $font-medium;
+  white-space: nowrap;
+}
+
+.stats__value {
+  font-size: clamp(1.75rem, 4vw, 3rem); // 28px → 48px
+  color: $color-white;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+// ── Odometer-style rolling digit columns ──────────────────────────────────────
+// Each .stat-digit is a 1em-tall clipping window with overflow:hidden.
+// Inside sits a .stat-digit__strip — a block column of all 10 digits (0-9),
+// each exactly 1em tall, making the strip 10em total.
+// Showing digit N = translateY(-N * 10%) = scroll down N×1em.
+// Because we use a CSS transition, the strip physically rolls through every
+// intermediate digit — exactly like a real mechanical odometer wheel.
+.stat-digit {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  height: 1em;
+  min-width: 0.6em;
+  vertical-align: top;
+}
+
+.stat-sep {
+  display: inline-block;
+  vertical-align: top;
+  line-height: 1em;
+}
+
+// The strip scrolls; no absolute positioning — digits stack naturally as blocks
+.stat-digit__strip {
+  display: block;
+  will-change: transform;
+  // Spring ease: fast roll-through → smooth deceleration into final digit
+  transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+// Each digit row — must be exactly 1em so strip = 10em and % math works
+.stat-digit__num {
+  display: block;
+  height: 1em;
+  line-height: 1em;
+  text-align: center;
+}
+
+.stats__plus {
+  font-size: clamp(1.5rem, 3vw, 2.5rem); // 24px → 40px
+  color: $color-cyan;
+  line-height: 50px;
+}
+
+.stats__label {
+  font-family: $font-primary;
+  font-weight: $font-light;
+  font-size: clamp(0.8125rem, 1.5vw, 1.25rem); // 13px → 20px
+  color: $color-white;
+  line-height: 1.2;
+}
+
+// ── Word-by-word reveal animation ─────────────────────────────────────────────
+.stats__label-clip {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.35;
+}
+
+// Words are visible by default; JS sets initial hidden state inline
+// right before the scroll trigger fires, then transitions to visible.
+.stats__label-word {
+  display: inline-block;
+}
+
+
+// -----------------------------------------------------------------------------
+// Responsive Adjustments
+// -----------------------------------------------------------------------------
+
+@media (max-width: 768px) {
+  .banner-wrapper {
+    padding: 0;
+    background-image: none !important;
+  }
+
+  .banner {
+    min-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .banner__video-wrap iframe {
+    width: max(100%, 220svh);
+    height: max(100%, 62.5vw);
+  }
+
+  .banner__card {
+    border-radius: 0;
+    justify-content: flex-start;
+    padding: 104px 16px 28px;
+    gap: 28px;
+  }
+
+  .banner__inner {
+    padding-bottom: 0;
+    justify-content: flex-start;
+  }
+
+  .banner__meta {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .countdown {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    margin-inline: auto;
+    gap: 8px;
+  }
+
+  .countdown__item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .stats__container {
+    padding: 18px 12px;
+  }
+
+  .stats__item {
+    flex: 1 1 calc(50% - 12px);
+    min-width: 140px;
+    padding: 14px 10px;
+  }
+
+  .stats__item::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner {
+    min-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .banner__video-wrap iframe {
+    width: max(100%, 240svh);
+    height: max(100%, 78vw);
+  }
+
+  .banner__card {
+    padding: 92px 14px 24px;
+    border-radius: 0;
+  }
+
+  .banner__title {
+    font-size: clamp(1.55rem, 7.2vw, 2.2rem);
+    line-height: 1.05;
+    max-width: 100%;
+  }
+
+  .banner__buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+
+    .btn {
+      width: 100%;
+      max-width: none;
+    }
+  }
+
+  .countdown {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .countdown__item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .countdown__box {
+    width: 100%;
+    min-width: 0;
+    height: 58px;
+  }
+
+  .countdown__label {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .odometer__digit {
+    height: 30px;
+    min-width: 12px;
+  }
+
+  .odometer__num {
+    font-size: 1.05rem;
+  }
+
+  .stats__item {
+    flex: 1 1 100%;
+  }
+
+  .stats__number {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,150 @@
+// =============================================================================
+// FONTS
+// World Police Summit 2026
+// Primary Typeface: Museo Sans
+// Weights used: 300 (Light), 500 (Medium)
+// =============================================================================
+
+
+// -----------------------------------------------------------------------------
+// @font-face — Self-hosted
+// Place font files inside: assets/fonts/museo-sans/
+// Supported formats: woff2 (primary), woff (fallback)
+// -----------------------------------------------------------------------------
+
+@font-face {
+  font-family: 'museo_sans';
+  src: url('../fonts/museosans_500-webfont.woff2') format('woff2'),
+       url('museosans_500-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+
+}
+@font-face {
+  font-family: 'museo_sans';
+  src: url('../fonts/museosans_500_italic-webfont.woff2') format('woff2'),
+       url('../fonts/museosans_500_italic-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: italic;
+
+}
+@font-face {
+  font-family: 'museo_sans';
+  src: url('../fonts/museosans_700-webfont.woff2') format('woff2'),
+       url('../fonts/museosans_700-webfont.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+
+}
+@font-face {
+  font-family: 'museo_sans';
+  src: url('../fonts/museosans_900-webfont.woff2') format('woff2'),
+       url('../fonts/museosans_900-webfont.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+
+}
+@font-face {
+  font-family: 'museo_sans';
+  src: url('../fonts/museosans-100-webfont.woff2') format('woff2'),
+       url('../fonts/museosans-100-webfont.woff') format('woff');
+  font-weight: 100;
+  font-style: normal;
+
+}
+@font-face {
+  font-family: 'museo_sans';
+  src: url('../fonts/museosans-100italic-webfont.woff2') format('woff2'),
+       url('../fonts/museosans-100italic-webfont.woff') format('woff');
+  font-weight: 100;
+  font-style: italic;
+
+}
+@font-face {
+  font-family: 'museo_sans';
+  src: url('../fonts/museosans-300-webfont.woff2') format('woff2'),
+       url('../fonts/museosans-300-webfont.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+
+}
+@font-face {
+  font-family: 'museo_sans';
+  src: url('../fonts/museosans-300italic-webfont.woff2') format('woff2'),
+       url('../fonts/museosans-300italic-webfont.woff') format('woff');
+  font-weight: 300;
+  font-style: italic;
+
+}
+@font-face {
+  font-family: 'museo_sans';
+  src: url('../fonts/museosans-700italic-webfont.woff2') format('woff2'),
+       url('../fonts/museosans-700italic-webfont.woff') format('woff');
+  font-weight: 700;
+  font-style: italic;
+
+}
+@font-face {
+  font-family: 'museo_sans';
+  src: url('../fonts/museosans-900italic-webfont.woff2') format('woff2'),
+       url('../fonts/museosans-900italic-webfont.woff') format('woff');
+  font-weight: 900;
+  font-style: italic;
+}
+
+
+// -----------------------------------------------------------------------------
+// Font Family Stacks
+// -----------------------------------------------------------------------------
+
+$font-primary: 'museo_sans', 'Gill Sans', 'Optima', Arial, sans-serif;
+$font-fallback: Arial, Helvetica, sans-serif;
+
+
+// -----------------------------------------------------------------------------
+// Font Weight Aliases
+// -----------------------------------------------------------------------------
+
+$font-light: 300;
+$font-medium: 500;
+
+
+// -----------------------------------------------------------------------------
+// Base Font Settings
+// -----------------------------------------------------------------------------
+
+$font-size-base: 16px;
+$line-height-base: 1.4;
+
+
+// -----------------------------------------------------------------------------
+// Type Scale (from Figma)
+// -----------------------------------------------------------------------------
+
+// H1 — Banner title
+$font-size-h1: 76px;
+$line-height-h1: 1.2;
+
+// H3 — Section headings
+$font-size-h3: 40px;
+$line-height-h3: 50px;
+
+// Body / Nav
+$font-size-body: 18px;
+
+// Body Small — Countdown labels, captions
+$font-size-sm: 14px;
+
+// Stats numbers
+$font-size-stat: 48px;
+
+// Stat suffix ( + )
+$font-size-stat-suffix: 40px;
+
+
+// -----------------------------------------------------------------------------
+// Letter Spacing (from Figma)
+// -----------------------------------------------------------------------------
+
+$tracking-wide: 0.36px; // Date & location meta text
+$tracking-none: 0;
