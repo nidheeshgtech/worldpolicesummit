@@ -210,6 +210,14 @@ document.addEventListener('DOMContentLoaded', function () {
     if (mobileMenu) {
       mobileMenu.setAttribute('aria-hidden', 'true');
     }
+    // Reset any open accordion dropdowns
+    header.querySelectorAll('.mobile-nav__item--dropdown.is-open').forEach(function (item) {
+      item.classList.remove('is-open');
+      var sub = item.querySelector('.mobile-nav__sub');
+      if (sub) sub.setAttribute('aria-hidden', 'true');
+      var tog = item.querySelector('.mobile-nav__toggle');
+      if (tog) tog.setAttribute('aria-expanded', 'false');
+    });
   }
 
   if (hamburger) {
@@ -228,6 +236,55 @@ document.addEventListener('DOMContentLoaded', function () {
   // ---------------------------------------------------------------------------
 
   mobileLinks.forEach(function (link) {
+    // Only close menu for plain links, not dropdown toggles
+    if (!link.classList.contains('mobile-nav__toggle')) {
+      link.addEventListener('click', function () {
+        closeMobileMenu();
+      });
+    }
+  });
+
+  // ---------------------------------------------------------------------------
+  // 4b. Mobile accordion dropdowns
+  // ---------------------------------------------------------------------------
+
+  // Stamp --i index on every sub-link for CSS stagger delay
+  header.querySelectorAll('.mobile-nav__item--dropdown').forEach(function (item) {
+    item.querySelectorAll('.mobile-nav__sub-link').forEach(function (link, idx) {
+      link.style.setProperty('--i', idx);
+    });
+  });
+
+  var mobileToggles = header.querySelectorAll('.mobile-nav__toggle');
+
+  mobileToggles.forEach(function (toggle) {
+    toggle.addEventListener('click', function () {
+      var parentItem = toggle.closest('.mobile-nav__item--dropdown');
+      var sub = parentItem ? parentItem.querySelector('.mobile-nav__sub') : null;
+      var isOpen = parentItem && parentItem.classList.contains('is-open');
+
+      // Close all other open dropdowns (accordion behaviour)
+      header.querySelectorAll('.mobile-nav__item--dropdown.is-open').forEach(function (openItem) {
+        if (openItem !== parentItem) {
+          openItem.classList.remove('is-open');
+          var openSub = openItem.querySelector('.mobile-nav__sub');
+          if (openSub) openSub.setAttribute('aria-hidden', 'true');
+          var openToggle = openItem.querySelector('.mobile-nav__toggle');
+          if (openToggle) openToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Toggle this dropdown
+      if (parentItem) {
+        parentItem.classList.toggle('is-open', !isOpen);
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        if (sub) sub.setAttribute('aria-hidden', String(isOpen));
+      }
+    });
+  });
+
+  // Sub-links close the whole mobile menu
+  header.querySelectorAll('.mobile-nav__sub-link').forEach(function (link) {
     link.addEventListener('click', function () {
       closeMobileMenu();
     });

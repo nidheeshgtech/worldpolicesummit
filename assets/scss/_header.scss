@@ -48,7 +48,7 @@
   justify-content: space-between;
   gap: 24px;
   width: 100%;
-  max-width: 1920px;
+  max-width: 1620px;
   margin: 0 auto;
 }
 
@@ -507,7 +507,7 @@
 }
 
 .search-bar__inner {
-  max-width: 1920px;
+  max-width: 1620px;
   margin: 0 auto;
   padding: 0 clamp(24px, 5vw, 100px);
 
@@ -739,21 +739,146 @@
   text-decoration: none;
   padding: 16px 4px;
   width: 100%;
-  transition: background $transition-base;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: color $transition-base;
 
-  &::after {
-    content: '↗';
-    font-size: 16px;
-    line-height: 1;
-    color: rgba(176, 183, 235, 0.7);
+  // Chevron › for plain links (not toggles)
+  &:not(.mobile-nav__toggle)::after {
+    content: '';
+    display: block;
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid rgba(176, 183, 235, 0.55);
+    border-top: 1.5px solid rgba(176, 183, 235, 0.55);
+    transform: rotate(45deg);
+    border-radius: 1px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  &:not(.mobile-nav__toggle):hover::after {
+    border-color: rgba(176, 183, 235, 0.95);
+    transform: rotate(45deg) translate(2px, -2px);
   }
 
   &:hover {
-    background: rgba(255, 255, 255, 0.06);
+    color: rgba(176, 183, 235, 0.85);
   }
 }
 
-@media (max-width: 767px) {
+// ── Plus / minus icon ───────────────────────────────────────────────────────
+.mobile-nav__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  transition: background 0.3s ease, border-color 0.3s ease;
+
+  i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 11px;
+    height: 1.5px;
+    background: rgba(176, 183, 235, 0.75);
+    border-radius: 2px;
+    transform: translate(-50%, -50%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.25s ease,
+                background 0.3s ease;
+
+    // Vertical bar of the + sign
+    &:last-child {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+  }
+
+  .mobile-nav__item--dropdown.is-open & {
+    background: rgba(176, 183, 235, 0.1);
+    border-color: rgba(176, 183, 235, 0.28);
+
+    i { background: rgba(176, 183, 235, 1); }
+
+    // Collapse vertical bar → becomes a −
+    i:last-child {
+      transform: translate(-50%, -50%) rotate(0deg);
+      opacity: 0;
+    }
+  }
+}
+
+// ── Sub-menu — CSS Grid height trick (buttery smooth) ────────────────────────
+.mobile-nav__sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+
+  .mobile-nav__item--dropdown.is-open & {
+    grid-template-rows: 1fr;
+  }
+}
+
+.mobile-nav__sub-inner {
+  overflow: hidden;
+  position: relative;
+  padding: 4px 4px 12px 20px;
+
+  // Glowing left accent line
+  &::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 6px;
+    bottom: 6px;
+    width: 1.5px;
+    border-radius: 2px;
+    background: linear-gradient(
+      to bottom,
+      rgba(176, 183, 235, 0.55),
+      rgba(176, 183, 235, 0.08)
+    );
+  }
+}
+
+// ── Sub-links — staggered fade + slide ──────────────────────────────────────
+.mobile-nav__sub-link {
+  display: block;
+  color: rgba(176, 183, 235, 0.65);
+  font-family: $font-primary;
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+  padding: 10px 8px 10px 0;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity    0.32s ease calc(var(--i, 0) * 55ms),
+    transform  0.38s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 55ms),
+    color      0.2s ease;
+
+  .mobile-nav__item--dropdown.is-open & {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  &:hover {
+    color: $color-white;
+  }
+
+  // Dash separator between items
+  & + & {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+
+// ── Tablet & Mobile (≤ 1023px) — full-width floating card ───────────────────
+@media (max-width: 1023px) {
   .mobile-menu {
     top: 66px;
     left: 10px;

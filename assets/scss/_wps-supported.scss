@@ -4,13 +4,13 @@
 
 .wps-supported {
   position: relative;
-  padding: clamp(28px, 4vw, 44px) clamp(16px, 4vw, 32px) clamp(40px, 6vw, 72px);
+  padding: clamp(28px, 4vw, 44px) 0px;
   overflow: hidden;
 }
 
 .wps-supported__shell {
   position: relative;
-  max-width: 1880px;
+  max-width: 1620px;
   margin: 0 auto;
   background:
     linear-gradient(120deg, rgba(255, 255, 255, 0.94) 0%, rgba(245, 247, 251, 0.98) 48%, rgba(255, 255, 255, 0.97) 100%);

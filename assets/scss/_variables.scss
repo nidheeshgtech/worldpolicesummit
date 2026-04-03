@@ -62,3 +62,28 @@ $z-video:    0;
 $z-overlay:  1;
 $z-content:  2;
 $z-top:      10;
+
+
+// -----------------------------------------------------------------------------
+// Breakpoints
+// -----------------------------------------------------------------------------
+
+$bp-xs:   480px;   // small phones
+$bp-sm:   640px;   // large phones
+$bp-md:   768px;   // tablets portrait
+$bp-lg:   1024px;  // tablets landscape / small laptops
+$bp-xl:   1280px;  // laptops
+$bp-2xl:  1536px;  // large desktops
+
+
+// -----------------------------------------------------------------------------
+// Breakpoint mixins  — usage: @include mobile { ... }
+// -----------------------------------------------------------------------------
+
+@mixin mobile    { @media (max-width: #{$bp-md - 1px})  { @content; } }  // < 768px
+@mixin tablet    { @media (max-width: #{$bp-lg - 1px})  { @content; } }  // < 1024px
+@mixin desktop   { @media (min-width: #{$bp-lg})         { @content; } }  // ≥ 1024px
+@mixin mobile-xs { @media (max-width: #{$bp-xs - 1px})  { @content; } }  // < 480px
+@mixin mobile-sm { @media (max-width: #{$bp-sm - 1px})  { @content; } }  // < 640px
+@mixin laptop    { @media (max-width: #{$bp-xl - 1px})  { @content; } }  // < 1280px
+

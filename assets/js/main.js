@@ -1036,3 +1036,41 @@ class Odometer {
     initTitleAnimation();
   }
 })();
+
+
+// =============================================================================
+// BANNER POSTER — fade out once Vimeo video starts playing
+// Uses postMessage API (no extra SDK needed)
+// =============================================================================
+(function () {
+  const poster = document.querySelector('.banner__poster');
+  const iframe = document.getElementById('bannerIframe');
+  if (!poster || !iframe) return;
+
+  let hidden = false;
+
+  function hidePoster() {
+    if (hidden) return;
+    hidden = true;
+    poster.classList.add('is-hidden');
+    // Remove from DOM after transition so it doesn't block anything
+    poster.addEventListener('transitionend', function () {
+      poster.remove();
+    }, { once: true });
+  }
+
+  // Listen for Vimeo player postMessage events
+  window.addEventListener('message', function (e) {
+    if (!e.data || typeof e.data !== 'string') return;
+    try {
+      const data = JSON.parse(e.data);
+      // Vimeo fires event:"ready" then event:"playProgress"
+      if (data.event === 'ready' || data.event === 'play' || data.event === 'playProgress') {
+        hidePoster();
+      }
+    } catch (_) {}
+  });
+
+  // Fallback: hide poster after 4 s even if postMessage never fires
+  setTimeout(hidePoster, 4000);
+})();

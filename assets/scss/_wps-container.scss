@@ -1,0 +1,33 @@
+// =============================================================================
+// WPS CONTAINER — .wps-container
+// Centred, full-width container that mirrors the header alignment.
+// Usage: add class="wps-container" to any inner wrapper element.
+// =============================================================================
+
+html{
+  .wps-container {
+    // width: 100%;
+    // max-width: 1920px;
+    // margin-inline: auto;
+  
+    // // Matches header padding at every breakpoint
+    // padding-inline: clamp(16px, 3vw, 30px); // desktop → up to 53px
+  
+    // @media (max-width: 1023px) {
+    //   padding-inline: 14px; // matches header tablet
+    // }
+  
+    // @media (max-width: 767px) {
+    //   padding-inline: 14px; // matches header mobile
+    // }
+    padding-left: 30px;
+    padding-right: 30px;
+    max-width: 2400px;
+    width: 100%;
+    @include tablet { 
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+  }
+  
+}

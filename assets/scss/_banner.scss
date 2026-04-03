@@ -32,6 +32,35 @@
   overflow: hidden;
   background: #000843;
 
+  @include mobile { 
+    aspect-ratio: 2 / 1;
+    position: absolute;
+    inset: 0;
+    top: 0;
+    height: 100%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  // Poster image — shown while video loads, fades out once playing
+  .banner__poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 1;
+    opacity: 1;
+    transition: opacity 1s ease;
+    pointer-events: none;
+
+    &.is-hidden {
+      opacity: 0;
+    }
+  }
+
   iframe {
     position: absolute;
     top: 50%;
@@ -125,6 +154,9 @@
   width: 100%;
   max-width: 1323px;
   text-align: center;
+  @include tablet{
+    flex: 1;
+  }
 }
 
 // H1 — fluid responsive title
@@ -301,8 +333,8 @@
   justify-content: center;
   align-items: center;
   gap: 0;
-  padding: clamp(24px, 4vw, 40px) clamp(16px, 4vw, 60px);
-  max-width: 1920px;
+  padding: clamp(24px, 4vw, 40px) 0;
+  max-width: 1620px;
   margin: 0 auto;
 }
 
@@ -313,7 +345,7 @@
   flex-direction: column;
   align-items: center;
   gap: clamp(8px, 1.5vw, 16px);
-  padding: clamp(12px, 2vw, 20px) clamp(16px, 2vw, 24px);
+  padding: clamp(12px, 2vw, 20px) 10px;
   text-align: center;
   position: relative;
 
@@ -434,8 +466,9 @@
   }
 
   .banner__video-wrap iframe {
-    width: max(100%, 220svh);
-    height: max(100%, 62.5vw);
+    // Portrait mobile: make iframe wider than screen so 16:9 content fills full height
+    width: max(100%, 178dvh);
+    height: max(100dvh, 56.25vw);
   }
 
   .banner__card {
@@ -489,8 +522,8 @@
   }
 
   .banner__video-wrap iframe {
-    width: max(100%, 240svh);
-    height: max(100%, 78vw);
+    width: max(100%, 178dvh);
+    height: max(100dvh, 56.25vw);
   }
 
   .banner__card {
@@ -499,16 +532,17 @@
   }
 
   .banner__title {
-    font-size: clamp(1.55rem, 7.2vw, 2.2rem);
-    line-height: 1.05;
-    max-width: 100%;
+    font-size: 36px;
+    line-height: 1.3;
+    padding: 30px 10px;
+    margin-top: auto;
   }
 
   .banner__buttons {
     flex-direction: column;
     width: 100%;
     gap: 12px;
-
+    // margin-top: auto;
     .btn {
       width: 100%;
       max-width: none;
@@ -518,6 +552,7 @@
   .countdown {
     flex-wrap: nowrap;
     gap: 6px;
+    margin-top: auto;
   }
 
   .countdown__item {
@@ -546,7 +581,8 @@
   }
 
   .stats__item {
-    flex: 1 1 100%;
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
   }
 
   .stats__number {

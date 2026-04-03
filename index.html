@@ -12,7 +12,7 @@
 <body>
 
   <header class="site-header" id="site-header">
-    <div class="site-header__inner">
+    <div class="site-header__inner wps-container">
 
       <!-- Logo -->
       <a href="/" class="site-header__logo">
@@ -173,14 +173,47 @@
     <!-- Mobile Menu Overlay -->
     <div class="mobile-menu" aria-hidden="true">
       <ul class="mobile-nav__list">
+        <!-- Plain link -->
         <li class="mobile-nav__item"><a href="#" class="mobile-nav__link">About</a></li>
-        <li class="mobile-nav__item"><a href="#" class="mobile-nav__link">Conferences</a></li>
+
+        <!-- Dropdown item — add class="mobile-nav__item mobile-nav__item--dropdown" -->
+        <li class="mobile-nav__item mobile-nav__item--dropdown">
+          <button class="mobile-nav__link mobile-nav__toggle" aria-expanded="false">
+            Conferences
+            <span class="mobile-nav__icon" aria-hidden="true"><i></i><i></i></span>
+          </button>
+          <div class="mobile-nav__sub" aria-hidden="true">
+            <div class="mobile-nav__sub-inner">
+              <a href="#" class="mobile-nav__sub-link">World Police Summit</a>
+              <a href="#" class="mobile-nav__sub-link">Previous Editions</a>
+              <a href="#" class="mobile-nav__sub-link">Upcoming Events</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- Plain link -->
         <li class="mobile-nav__item"><a href="#" class="mobile-nav__link">Policing 5.0</a></li>
         <li class="mobile-nav__item"><a href="#" class="mobile-nav__link">Board Of Trustees</a></li>
         <li class="mobile-nav__item"><a href="#" class="mobile-nav__link">Exhibition</a></li>
         <li class="mobile-nav__item"><a href="#" class="mobile-nav__link">Awards</a></li>
         <li class="mobile-nav__item"><a href="#" class="mobile-nav__link">Agenda</a></li>
-        <li class="mobile-nav__item"><a href="#" class="mobile-nav__link">Knowledge Hub</a></li>
+
+        <!-- Dropdown item -->
+        <li class="mobile-nav__item mobile-nav__item--dropdown">
+          <button class="mobile-nav__link mobile-nav__toggle" aria-expanded="false">
+            Knowledge Hub
+            <span class="mobile-nav__icon" aria-hidden="true"><i></i><i></i></span>
+          </button>
+          <div class="mobile-nav__sub" aria-hidden="true">
+            <div class="mobile-nav__sub-inner">
+              <a href="#" class="mobile-nav__sub-link">Reports</a>
+              <a href="#" class="mobile-nav__sub-link">Research</a>
+              <a href="#" class="mobile-nav__sub-link">Publications</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- Plain link -->
         <li class="mobile-nav__item"><a href="#" class="mobile-nav__link">Media Hub</a></li>
       </ul>
     </div>
@@ -196,11 +229,20 @@
       <!-- Vimeo Video Background -->
       <!-- Replace VIDEO_ID with your final Vimeo video ID -->
       <div class="banner__video-wrap">
+        <img
+          class="banner__poster"
+          src="assets/images/banner-poster.jpg"
+          alt=""
+          aria-hidden="true">
         <iframe
-          src="https://player.vimeo.com/video/1179106526?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1"
+          id="bannerIframe"
+          src="https://player.vimeo.com/video/1179106526?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&responsive=0"
           frameborder="0"
           allow="autoplay; fullscreen; picture-in-picture"
           allowfullscreen
+          playsinline
+          width="100%"
+          height="100%"
           title="World Police Summit 2026 Background Video">
         </iframe>
       </div>
@@ -290,7 +332,7 @@
        STATS BAR
   ========================================================== -->
   <section class="stats" aria-label="Event statistics">
-    <div class="stats__container">
+    <div class="stats__container wps-container">
 
       <div class="stats__item">
         <div class="stats__number">
@@ -349,7 +391,7 @@
        WPS INTERACTIONS — Section 3
   ========================================================== -->
   <section class="wps-interactions" aria-label="WPS Interactions">
-    <div class="wps-interactions__inner">
+    <div class="wps-interactions__inner wps-container">
 
       <!-- LEFT: Content -->
       <div class="wps-interactions__content">
@@ -459,7 +501,7 @@
 
 
   <section class="wps-supported" aria-label="Supported by and strategic partners">
-      <div class="wps-supported__shell">
+      <div class="wps-supported__shell wps-container">
         <div class="wps-supported__shell-inner">
           <p class="wps-supported__eyebrow revealme">Supported By</p>
   
@@ -524,7 +566,7 @@
 
 
   <section class="wps-speakers" aria-label="Global leaders and featured speakers">
-    <div class="wps-speakers__shell">
+    <div class="wps-speakers__shell wps-container">
       <div class="wps-speakers__group">
         <h2 class="wps-speakers__heading title-animation">Global Leaders</h2>
 
@@ -692,7 +734,7 @@
        WPS TESTIMONIALS — Section
   ========================================================== -->
   <section class="wps-testimonials" aria-label="Testimonials">
-    <div class="wps-testimonials__shell">
+    <div class="wps-testimonials__shell wps-container">
 
       <div class="wps-testimonials__slider">
 
@@ -828,7 +870,7 @@
 
 
   <section class="wps-report" aria-label="World Police Summit 2025 post show report">
-    <div class="wps-report__shell">
+    <div class="wps-report__shell wps-container px-0">
       <div class="wps-report__media">
         <img src="assets/images/wps-report-2025.webp" alt="World Police Summit attendees in uniform" class="wps-report__image" loading="lazy" />
       </div>
@@ -872,7 +914,7 @@
   </section>
 
   <footer class="site-footer" aria-label="Footer">
-    <div class="site-footer__inner">
+    <div class="site-footer__inner wps-container">
       <div class="site-footer__top">
         <div class="site-footer__brand">
           <div class="site-footer__logo-wrap">
